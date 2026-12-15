@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ec">
+  <meta name="description" content="오늘 할 청소와 공간별 체크리스트를 한눈에 관리하는 미니멀 청소 도우미">
+  <title>오늘의 집 청소</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="오늘의 집 청소 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>오늘의 집 청소</span>
+    </a>
+    <div class="header-actions">
+      <span class="save-state"><span class="save-dot"></span> 자동 저장 중</span>
+      <button class="text-button" id="resetButton" type="button">완료 기록 초기화</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow" id="todayLabel">TODAY</p>
+        <h1 id="pageTitle">오늘도,<br><span>가볍게.</span></h1>
+      </div>
+      <div class="hero-note">
+        <span class="note-number">01</span>
+        <p>하나씩 하면 충분해요.</p>
+      </div>
+    </section>
+
+    <section class="today-board" aria-labelledby="todayTitle">
+      <div class="today-summary">
+        <div>
+          <p class="section-index">TODAY'S LIST</p>
+          <h2 id="todayTitle">오늘의 청소</h2>
+          <p class="section-description">오늘 꼭 하고 싶은 일만 모아<br>한눈에 확인하세요.</p>
+        </div>
+        <div class="today-progress" aria-label="오늘의 청소 진행률">
+          <strong id="progressPercent">0%</strong>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p><b id="doneCount">0</b>개 완료 · <span id="remainingCount">0</span>개 남음</p>
+          <span id="totalCount" hidden>0</span>
+        </div>
+      </div>
+
+      <div class="today-list-wrap">
+        <form class="add-form today-add-form" id="todayAddForm">
+          <label class="sr-only" for="todayTaskInput">오늘 할 청소 추가</label>
+          <input id="todayTaskInput" maxlength="60" autocomplete="off" placeholder="오늘 할 청소를 적어보세요" required>
+          <button type="submit" aria-label="오늘 할 청소 추가">추가</button>
+        </form>
+        <ul class="today-task-list" id="todayTaskList"></ul>
+        <div class="empty-state today-empty" id="todayEmptyState" hidden>
+          <strong>오늘 할 일을 모두 마쳤어요.</strong>
+          <p>잠시 쉬면서 깨끗해진 공간을 즐겨보세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="planning-section" aria-labelledby="planningTitle">
+      <div class="planning-lists">
+        <div class="planning-intro">
+          <p class="section-index">NEXT PLAN</p>
+          <h2 id="planningTitle">조금 미리 계획하기</h2>
+          <p>내일과 이번 주에 할 일을 짧게 적어두세요.</p>
+        </div>
+
+        <div class="mini-plan">
+          <div class="mini-plan-heading">
+            <h3>내일의 할 일</h3>
+            <span id="tomorrowDate"></span>
+          </div>
+          <form class="mini-add-form" id="tomorrowAddForm">
+            <label class="sr-only" for="tomorrowTaskInput">내일 할 일 추가</label>
+            <input id="tomorrowTaskInput" maxlength="50" autocomplete="off" placeholder="내일 할 일 추가" required>
+            <button type="submit" aria-label="내일 할 일 추가">＋</button>
+          </form>
+          <ul class="mini-task-list" id="tomorrowTaskList"></ul>
+        </div>
+
+        <div class="mini-plan">
+          <div class="mini-plan-heading">
+            <h3>이번 주 계획</h3>
+            <span>WEEK</span>
+          </div>
+          <form class="mini-add-form" id="weekAddForm">
+            <label class="sr-only" for="weekTaskInput">이번 주 계획 추가</label>
+            <input id="weekTaskInput" maxlength="50" autocomplete="off" placeholder="이번 주 계획 추가" required>
+            <button type="submit" aria-label="이번 주 계획 추가">＋</button>
+          </form>
+          <ul class="mini-task-list" id="weekTaskList"></ul>
+        </div>
+      </div>
+
+      <div class="calendar-panel" aria-labelledby="calendarTitle">
+        <div class="calendar-heading">
+          <div>
+            <p class="section-index">MONTHLY RECORD</p>
+            <h2 id="calendarTitle">월간 완료 기록</h2>
+          </div>
+          <div class="calendar-controls">
+            <button id="prevMonth" type="button" aria-label="이전 달">←</button>
+            <strong id="calendarMonth"></strong>
+            <button id="nextMonth" type="button" aria-label="다음 달">→</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="날짜별 청소 완료율"></div>
+        <div class="calendar-legend"><span><i></i> 완료율 기록</span><p>오늘의 청소 진행률이 날짜별로 자동 저장돼요.</p></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="roomSectionTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">ROOM BY ROOM</p>
+          <h2 id="roomSectionTitle">공간별 청소</h2>
+        </div>
+        <p>공간을 선택하면 놓치기 쉬운<br>청소 팁을 모아볼 수 있어요.</p>
+      </div>
+
+      <div class="room-nav-wrap">
+        <div class="room-nav" id="roomNav" role="tablist" aria-label="공간 선택"></div>
+      </div>
+
+      <section class="tips-panel" aria-labelledby="tipsTitle">
+        <div class="tips-heading">
+          <div>
+            <p class="section-index" id="roomSubtitle">LIVING ROOM</p>
+            <h2 id="roomTitle">거실</h2>
+          </div>
+          <div>
+            <p class="section-index">ROOM GUIDE</p>
+            <h3 id="tipsTitle">이 공간 청소 팁</h3>
+          </div>
+        </div>
+        <div class="tip-feature" id="tipFeature"></div>
+        <div class="tip-list" id="tipList"></div>
+        <section class="product-section" aria-labelledby="productTitle">
+          <div class="product-heading">
+            <div>
+              <p class="section-index">USEFUL ITEMS</p>
+              <h3 id="productTitle">이 공간의 청소 꿀템</h3>
+            </div>
+            <p>많이 찾는 대표 제품을 골랐어요.<br>쿠팡·네이버쇼핑·다이소몰에서 비교해 보세요.</p>
+          </div>
+          <div class="product-list" id="productList"></div>
+          <p class="product-disclaimer">제휴 링크가 아니며, 판매 순위·가격·재고는 수시로 달라질 수 있습니다. 다이소몰과 매장 재고는 다를 수 있습니다.</p>
+        </section>
+        <div class="order-note">
+          <span aria-hidden="true">기본 원칙</span>
+          <p>청소는 <b>위에서 아래로, 안에서 밖으로.</b></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <span>오늘의 집 청소</span>
+    <p>깨끗함보다 중요한 건, 다시 편안해지는 것.</p>
+    <a href="#top">맨 위로</a>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>
